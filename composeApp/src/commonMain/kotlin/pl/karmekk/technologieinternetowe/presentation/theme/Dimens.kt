@@ -7,6 +7,6 @@ object Dimens {
     val PaddingMedium = 16.dp
     val PaddingXL = 32.dp
 
-    val GameBoxHeight = 300.dp
+    val GameBoxHeight = 200.dp
     val GameBoxWidth = 200.dp
 }

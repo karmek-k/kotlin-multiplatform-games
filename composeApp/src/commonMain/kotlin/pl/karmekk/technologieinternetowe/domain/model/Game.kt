@@ -4,8 +4,8 @@ import org.jetbrains.compose.resources.DrawableResource
 
 data class Game(
     val id: String,
-    val title: String,
-    val platforms: List<Platform>,
-    val imageRes: DrawableResource,
-    val gogUrl: String? = null,
+    val titleJapanese: String,
+    val titleEnglish: String,
+    val platform: Platform,
+    val coverRes: DrawableResource,
 )

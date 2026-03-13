@@ -25,14 +25,10 @@ fun GameItem(
     game: Game,
     onGameClick: (Game) -> Unit
 ) {
-    val platformsText = remember(game.platforms) {
-        game.platforms.joinToString(" | ") { it.name }
-    }
-
     Column {
         Image(
-            painter = painterResource(game.imageRes),
-            contentDescription = game.title,
+            painter = painterResource(game.coverRes),
+            contentDescription = game.titleEnglish,
             modifier = Modifier
                 .height(Dimens.GameBoxHeight)
                 .width(Dimens.GameBoxWidth)
@@ -46,11 +42,18 @@ fun GameItem(
                 .padding(vertical = Dimens.PaddingSmall),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = platformsText,
-                color = Color.Yellow,
-                style = MaterialTheme.typography.bodySmall,
-            )
+            Column {
+                Text(
+                    text = game.titleJapanese,
+                    color = Color.White,
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+                Text(
+                    text = game.titleEnglish,
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
         }
     }
 }

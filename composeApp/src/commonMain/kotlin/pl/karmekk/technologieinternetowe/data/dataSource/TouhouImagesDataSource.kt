@@ -3,7 +3,7 @@ package pl.karmekk.technologieinternetowe.data.dataSource
 import org.jetbrains.compose.resources.DrawableResource
 import technologieinternetowe.composeapp.generated.resources.*
 
-object TouhouImages {
+object TouhouImagesDataSource {
     val all: Map<String, DrawableResource> = mapOf(
         "banshiryuu" to Res.drawable.banshiryuu,
         "banshiryuu_cover" to Res.drawable.banshiryuu_cover,
