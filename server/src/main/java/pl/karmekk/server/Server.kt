@@ -9,8 +9,11 @@ import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
+import org.jetbrains.exposed.v1.jdbc.Database
 
 fun main() {
+    Database.connect("jdbc:h2:mem:test", driver = "org.h2.Driver")
+
     embeddedServer(Netty, port = 8080) {
         install(ContentNegotiation) {
             json()

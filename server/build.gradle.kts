@@ -19,6 +19,9 @@ kotlin {
         implementation("io.ktor:ktor-server-netty-jvm:3.4.1")
         implementation("io.ktor:ktor-server-content-negotiation-jvm:3.4.1")
         implementation("io.ktor:ktor-serialization-kotlinx-json-jvm:3.4.1")
+        implementation(libs.exposed.core)
+        implementation(libs.exposed.jdbc)
+        implementation(libs.h2)
     }
 }
 application {
