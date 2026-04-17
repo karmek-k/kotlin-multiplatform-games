@@ -10,9 +10,25 @@ import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
 import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.SchemaUtils
+import org.jetbrains.exposed.v1.jdbc.insert
+import org.jetbrains.exposed.v1.jdbc.selectAll
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 fun main() {
     Database.connect("jdbc:h2:mem:test", driver = "org.h2.Driver")
+
+    transaction {
+        SchemaUtils.create(Games)
+
+        Games.insert {
+//            it[id] = "th01"
+            it[titleEnglish] = "Highly Responsive to Prayers"
+            it[titleJapanese] = "東方靈異伝"
+            it[platform] = "pc98"
+            it[coverName] = "th01cover"
+        }
+    }
 
     embeddedServer(Netty, port = 8080) {
         install(ContentNegotiation) {
