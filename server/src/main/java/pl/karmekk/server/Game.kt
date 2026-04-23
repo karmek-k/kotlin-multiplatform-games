@@ -9,5 +9,5 @@ object Games : Table("games") {
     val titleJapanese = varchar("titleJapanese", MAX_VARCHAR_LENGTH)
     val titleEnglish = varchar("titleEnglish", MAX_VARCHAR_LENGTH)
     val platform = varchar("platform", MAX_VARCHAR_LENGTH)
-    val coverName = varchar("coverName", MAX_VARCHAR_LENGTH)
+    val coverUrl = varchar("coverUrl", MAX_VARCHAR_LENGTH)
 }

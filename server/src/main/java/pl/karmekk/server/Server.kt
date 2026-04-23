@@ -3,6 +3,7 @@ package pl.karmekk.server
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.install
 import io.ktor.server.engine.embeddedServer
+import io.ktor.server.http.content.staticFiles
 import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.response.respond
@@ -14,6 +15,7 @@ import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.insert
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import java.io.File
 
 fun main() {
     Database.connect("jdbc:h2:mem:test;DB_CLOSE_DELAY=-1", driver = "org.h2.Driver")
@@ -26,8 +28,8 @@ fun main() {
 //            it[id] = "th01"
             it[titleEnglish] = "Highly Responsive to Prayers"
             it[titleJapanese] = "東方靈異伝"
-            it[platform] = "pc98"
-            it[coverName] = "th01cover"
+            it[platform] = "PC98"
+            it[coverUrl] = "http://localhost:8080/covers/th01cover.jpg"
         }
     }
 
@@ -36,6 +38,8 @@ fun main() {
             json()
         }
         routing {
+            staticFiles("/covers", File("data/covers"))
+
             get("/") {
                 call.respondText("幻想郷へようこそ")
             }
@@ -55,7 +59,7 @@ fun main() {
                             "titleEnglish" to it[Games.titleEnglish],
                             "titleJapanese" to it[Games.titleJapanese],
                             "platform" to it[Games.platform],
-                            "coverName" to it[Games.coverName],
+                            "coverUrl" to it[Games.coverUrl],
                         )
                     }
                 }

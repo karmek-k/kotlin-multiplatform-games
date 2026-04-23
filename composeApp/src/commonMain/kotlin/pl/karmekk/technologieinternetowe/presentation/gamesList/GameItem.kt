@@ -1,6 +1,5 @@
 package pl.karmekk.technologieinternetowe.presentation.gamesList
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -11,11 +10,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import org.jetbrains.compose.resources.painterResource
+import coil3.compose.AsyncImage
 import pl.karmekk.technologieinternetowe.domain.model.Game
 import pl.karmekk.technologieinternetowe.presentation.theme.Bronze
 import pl.karmekk.technologieinternetowe.presentation.theme.Dimens
@@ -26,8 +24,8 @@ fun GameItem(
     onGameClick: (Game) -> Unit
 ) {
     Column {
-        Image(
-            painter = painterResource(game.coverRes),
+        AsyncImage(
+            model = game.coverUrl,
             contentDescription = game.titleEnglish,
             modifier = Modifier
                 .height(Dimens.GameBoxHeight)
