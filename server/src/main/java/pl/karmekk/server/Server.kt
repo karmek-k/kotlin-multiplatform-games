@@ -10,6 +10,7 @@ import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
+import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.insert
@@ -20,16 +21,20 @@ import java.io.File
 fun main() {
     Database.connect("jdbc:h2:mem:test;DB_CLOSE_DELAY=-1", driver = "org.h2.Driver")
 
+    val json = File("data/games.json").readText()
+    val gamesSrc = Json.decodeFromString<List<SerializedGame>>(json)
+
     transaction {
         SchemaUtils.create(Games)
 
-//        TODO if (Games.selectAll().count() == 0L) {
-        Games.insert {
-//            it[id] = "th01"
-            it[titleEnglish] = "Highly Responsive to Prayers"
-            it[titleJapanese] = "東方靈異伝"
-            it[platform] = "PC98"
-            it[coverUrl] = "http://localhost:8080/covers/th01cover.jpg"
+        gamesSrc.forEach { game ->
+            Games.insert {
+                it[titleEnglish] = game.titleEnglish
+                it[titleJapanese] = game.titleJapanese
+                it[platform] = game.platform
+                it[coverUrl] = "http://localhost:8080/covers/${game.coverUrl}"
+                it[description] = game.description
+            }
         }
     }
 
