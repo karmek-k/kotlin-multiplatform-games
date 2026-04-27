@@ -1,5 +1,6 @@
 package pl.karmekk.server
 
+import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.install
 import io.ktor.server.engine.embeddedServer
@@ -11,9 +12,11 @@ import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
 import kotlinx.serialization.json.Json
+import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.insert
+import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.io.File
@@ -70,6 +73,30 @@ fun main() {
                 }
 
                 call.respond(games)
+            }
+
+            get("/games/{id}") {
+                val id = call.parameters["id"]?.toInt() ?: -1
+
+                val games = transaction {
+                    Games.selectAll().where { Games.id eq id }.map {
+                        mapOf(
+                            "id" to it[Games.id].toString(),
+                            "titleEnglish" to it[Games.titleEnglish],
+                            "titleJapanese" to it[Games.titleJapanese],
+                            "platform" to it[Games.platform],
+                            "coverUrl" to it[Games.coverUrl],
+                            "description" to it[Games.description],
+                        )
+                    }
+                }
+
+                if (games.isEmpty()) {
+                    call.respond(HttpStatusCode.NotFound)
+                    return@get
+                }
+
+                call.respond(games[0])
             }
         }
     }.start(wait = true)
