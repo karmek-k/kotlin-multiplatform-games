@@ -9,4 +9,5 @@ data class Game(
     val titleEnglish: String,
     val platform: Platform,
     val coverUrl: String,
+    val description: String? = null,
 )

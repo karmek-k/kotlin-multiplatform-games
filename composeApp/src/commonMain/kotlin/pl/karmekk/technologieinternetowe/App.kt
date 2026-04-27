@@ -35,7 +35,6 @@ fun App() {
                     .padding(padding)
                     .fillMaxSize(),
                 viewModel = viewModel,
-                onGameClick = { },
             )
         }
     }

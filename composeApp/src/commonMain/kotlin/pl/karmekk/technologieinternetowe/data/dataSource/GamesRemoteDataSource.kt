@@ -50,8 +50,11 @@ object GamesRemoteDataSource {
 
     suspend fun getAllGames(): List<Game> {
         val response: HttpResponse = client.get("$ENDPOINT_URL/games")
-        val games = response.body<List<Game>>()
+        return response.body<List<Game>>()
+    }
 
-        return games
+    suspend fun getGameById(id: String): Game {
+        val response: HttpResponse = client.get("$ENDPOINT_URL/games/$id")
+        return response.body<Game>()
     }
 }

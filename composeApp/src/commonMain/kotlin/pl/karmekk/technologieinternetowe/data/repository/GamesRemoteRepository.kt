@@ -7,5 +7,5 @@ import pl.karmekk.technologieinternetowe.domain.repository.GamesRepository
 class GamesRemoteRepository : GamesRepository {
     override suspend fun getAllGames(): List<Game> = GamesRemoteDataSource.getAllGames()
 
-    override suspend fun getGameDetails(id: String): Game? = TODO("implement route")
+    override suspend fun getGameDetails(id: String): Game? = GamesRemoteDataSource.getGameById(id)
 }

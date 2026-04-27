@@ -10,14 +10,14 @@ import pl.karmekk.technologieinternetowe.data.useCase.GetAllGamesUseCase
 import pl.karmekk.technologieinternetowe.domain.model.Game
 
 class GamesListViewModel : ViewModel() {
-    private val getAllGamesUseCase = GetAllGamesUseCase(
-//        repository = GamesLocalRepository()
-        repository = GamesRemoteRepository(),
-    )
+    private val repository = GamesRemoteRepository()
+    private val getAllGamesUseCase = GetAllGamesUseCase(repository)
 
     private val _games = MutableStateFlow<List<Game>>(emptyList())
-
     val games: StateFlow<List<Game>> = _games
+
+    private val _selectedGameDetail = MutableStateFlow<Game?>(null)
+    val selectedGameDetail: StateFlow<Game?> = _selectedGameDetail
 
     init {
         fetchAllGames()
@@ -27,5 +27,15 @@ class GamesListViewModel : ViewModel() {
         viewModelScope.launch {
             _games.value = getAllGamesUseCase()
         }
+    }
+
+    fun selectGame(id: String) {
+        viewModelScope.launch {
+            _selectedGameDetail.value = repository.getGameDetails(id)
+        }
+    }
+
+    fun clearSelectedGame() {
+        _selectedGameDetail.value = null
     }
 }
