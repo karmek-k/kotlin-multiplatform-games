@@ -18,7 +18,7 @@ fun Route.gameRoutes(
     }
 
     get("/games/{id}") {
-        val id = call.parameters["id"]?.toInt() ?: -1
+        val id = call.parameters["id"]?.toIntOrNull() ?: -1
         val game = getGameById(id)
 
         if (game == null) {
