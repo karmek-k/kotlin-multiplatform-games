@@ -25,13 +25,23 @@ class GamesListViewModel : ViewModel() {
 
     private fun fetchAllGames() {
         viewModelScope.launch {
-            _games.value = getAllGamesUseCase()
+            try {
+                _games.value = getAllGamesUseCase()
+            } catch (ex: Exception) {
+                _games.value = emptyList()
+                // TODO: error message
+            }
         }
     }
 
     fun selectGame(id: String) {
         viewModelScope.launch {
-            _selectedGameDetail.value = repository.getGameDetails(id)
+            try {
+                _selectedGameDetail.value = repository.getGameDetails(id)
+            } catch (ex: Exception) {
+                _selectedGameDetail.value = null
+                // TODO: error message
+            }
         }
     }
 
