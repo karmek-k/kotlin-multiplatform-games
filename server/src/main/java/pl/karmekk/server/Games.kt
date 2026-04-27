@@ -11,4 +11,5 @@ object Games : Table("games") {
     val platform = varchar("platform", MAX_VARCHAR_LENGTH)
     val coverUrl = varchar("coverUrl", MAX_VARCHAR_LENGTH)
     val description = text("description")
+    val isFavorite = bool("isFavorite")
 }

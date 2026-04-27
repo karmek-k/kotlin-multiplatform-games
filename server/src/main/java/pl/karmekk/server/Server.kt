@@ -8,15 +8,14 @@ import io.ktor.server.http.content.staticFiles
 import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.response.respond
-import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
+import io.ktor.server.routing.patch
 import io.ktor.server.routing.routing
 import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.insert
-import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.io.File
@@ -37,6 +36,7 @@ fun main() {
                 it[platform] = game.platform
                 it[coverUrl] = "http://localhost:8080/covers/${game.coverUrl}"
                 it[description] = game.description
+                it[isFavorite] = false
             }
         }
     }
@@ -47,16 +47,6 @@ fun main() {
         }
         routing {
             staticFiles("/covers", File("data/covers"))
-
-            get("/") {
-                call.respondText("幻想郷へようこそ")
-            }
-
-            get("/hello/{name}") {
-                val name = call.parameters["name"] ?: "unknown"
-
-                call.respond(mapOf("message" to "Hello, $name"))
-            }
 
             get("/games") {
                 // TODO dto
