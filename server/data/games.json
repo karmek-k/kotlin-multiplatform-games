@@ -59,7 +59,7 @@
     "titleEnglish": "Shoot the Bullet",
     "titleJapanese": "東方文花帖",
     "platform": "WINDOWS",
-    "coverUrl": "th095cover.jpg",
+    "coverUrl": "th095_cover.jpg",
     "description": "Aya Shameimaru sets out to photograph bosses from previous Touhou games. However, it is never revealed why she takes these photos. At one point it is pointed out that \"No one knows the purpose of the photos, except Aya\", and the only reason she does not shoot the opponents is \"not to be nice, but because she doesn't want her bullets in the picture.\""
   },
   {
@@ -89,13 +89,6 @@
     "platform": "WINDOWS",
     "coverUrl": "th125cover.jpg",
     "description": "Aya Shameimaru, the tengu reporter, runs the \"Bunbunmaru Newspaper\". She looks for and takes pictures of humans, youkai and any other beings that may be interesting to write about. Another tengu, Hatate Himekaidou, runs the \"Kakashi Spirit News\", fuelled by her thoughtography. Hatate, wondering why Aya's seemingly ridiculous newspaper is so popular, decides to observe Aya as she gathers her news. This section of the story takes place as the player controls Aya. Upon reaching the Spoiler stage, the two meet, and Hatate declares war on Aya and her newspaper, expressing her disapproval of the tabloid, sensationalist nature of her newspaper. Hatate's journey is represented through the player replaying the game as her, seeing her take on the events Aya has covered."
-  },
-  {
-    "titleEnglish": "Danmaku Amanojaku Gold Rush",
-    "titleJapanese": "弾幕アマノジャク ゴールドラッシュ",
-    "platform": "WINDOWS",
-    "coverUrl": "thdagstitlescreen.png",
-    "description": "Following Impossible Spell Card, somehow acquiring the ultimate rule-breaking item, the Miracle Mallet (Real), Seija sets about robbing the Hakurei Shrine of its assets before the Miracle Mallet's power runs out. \nAlso explaining the oddity of the scenario, when asked by fans about why Seija can use the Miracle Mallet, which only the Inchlings can use, his answer was: she can't; the game was made in a short amount of time, with no consideration for the setting at all."
   },
   {
     "titleEnglish": "Undefined Fantastic Object",
@@ -227,7 +220,7 @@
     "titleEnglish": "Fossilized Wonders",
     "titleJapanese": "東方錦上京",
     "platform": "WINDOWS",
-    "coverUrl": "th20cover.jpg",
+    "coverUrl": "th20_cover.jpg",
     "description": "A little-known incident is occurring within the sanctuary land at the foot of Youkai Mountain. Reimu and Marisa must utilize mysterious stones imbued with the powers of previous incidents in order to challenge this new threat."
   }
 ]
