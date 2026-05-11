@@ -9,5 +9,5 @@ object GamesTable : Table("games") {
     val platform = varchar("platform", 256)
     val coverUrl = varchar("coverUrl", 256)
     val description = text("description")
-    val isFavorite = bool("isFavorite")
+    val isFavorite = bool("isFavorite").default(false)
 }
