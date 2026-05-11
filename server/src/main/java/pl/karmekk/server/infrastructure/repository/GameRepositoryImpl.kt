@@ -4,6 +4,7 @@ import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import org.jetbrains.exposed.v1.jdbc.update
 import pl.karmekk.server.domain.model.Game
 import pl.karmekk.server.domain.repository.GameRepository
 import pl.karmekk.server.infrastructure.database.GamesTable
@@ -15,6 +16,19 @@ class GameRepositoryImpl : GameRepository {
 
     override fun findById(id: Int): Game? = transaction {
         GamesTable.selectAll().where { GamesTable.id eq id }.map { it.toGame() }.firstOrNull()
+    }
+
+    override fun toggleFavorite(id: Int): Boolean? {
+        val game = GamesTable.selectAll().where { GamesTable.id eq id }.map { it.toGame() }.firstOrNull()
+            ?: return null
+
+        val newValue = !game.isFavorite
+
+        GamesTable.update({ GamesTable.id eq id }) {
+            it[isFavorite] = newValue
+        }
+
+        return newValue
     }
 
     private fun ResultRow.toGame() = Game(

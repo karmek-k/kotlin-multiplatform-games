@@ -4,14 +4,17 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
+import io.ktor.server.routing.post
 import pl.karmekk.server.application.mapper.toDetailDto
 import pl.karmekk.server.application.mapper.toListItemDto
 import pl.karmekk.server.domain.usecase.GetAllGamesUseCase
 import pl.karmekk.server.domain.usecase.GetGameByIdUseCase
+import pl.karmekk.server.domain.usecase.ToggleFavoriteUseCase
 
 fun Route.gameRoutes(
     getAllGames: GetAllGamesUseCase,
     getGameById: GetGameByIdUseCase,
+    toggleFavorite: ToggleFavoriteUseCase,
 ) {
     get("/games") {
         call.respond(getAllGames().map { it.toListItemDto() })
@@ -27,5 +30,18 @@ fun Route.gameRoutes(
         }
 
         call.respond(game.toDetailDto())
+    }
+
+    post("/games/{id}/favorite") {
+        val id = call.parameters["id"]?.toIntOrNull() ?: -1
+
+        if (id == -1) {
+            call.respond(HttpStatusCode.NotFound)
+            return@post
+        }
+
+        val isFavorite = toggleFavorite(id)
+
+        call.respond(mapOf("isFavorite" to isFavorite))
     }
 }
