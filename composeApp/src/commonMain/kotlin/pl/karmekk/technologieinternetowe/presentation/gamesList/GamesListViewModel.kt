@@ -30,8 +30,8 @@ class GamesListViewModel : ViewModel() {
             try {
                 _games.value = getAllGamesUseCase()
             } catch (ex: Exception) {
+                println("fetchAllGames error: $ex")
                 _games.value = emptyList()
-                // TODO: error message
             }
         }
     }
@@ -59,7 +59,7 @@ class GamesListViewModel : ViewModel() {
                     if (game.id == id) game.copy(isFavorite = newState) else game
                 }
             } catch (ex: Exception) {
-                // TODO: error message
+                println("toggleFavorite error: $ex")
             }
         }
     }

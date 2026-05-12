@@ -33,14 +33,11 @@ fun Route.gameRoutes(
     }
 
     post("/games/{id}/favorite") {
-        val id = call.parameters["id"]?.toIntOrNull() ?: -1
-
-        if (id == -1) {
-            call.respond(HttpStatusCode.NotFound)
-            return@post
-        }
+        val id = call.parameters["id"]?.toIntOrNull()
+            ?: return@post call.respond(HttpStatusCode.BadRequest)
 
         val isFavorite = toggleFavorite(id)
+            ?: return@post call.respond(HttpStatusCode.NotFound)
 
         call.respond(mapOf("isFavorite" to isFavorite))
     }

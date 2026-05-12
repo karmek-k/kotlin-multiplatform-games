@@ -18,9 +18,9 @@ class GameRepositoryImpl : GameRepository {
         GamesTable.selectAll().where { GamesTable.id eq id }.map { it.toGame() }.firstOrNull()
     }
 
-    override fun toggleFavorite(id: Int): Boolean? {
+    override fun toggleFavorite(id: Int): Boolean? = transaction {
         val game = GamesTable.selectAll().where { GamesTable.id eq id }.map { it.toGame() }.firstOrNull()
-            ?: return null
+            ?: return@transaction null
 
         val newValue = !game.isFavorite
 
@@ -28,7 +28,7 @@ class GameRepositoryImpl : GameRepository {
             it[isFavorite] = newValue
         }
 
-        return newValue
+        return@transaction newValue
     }
 
     private fun ResultRow.toGame() = Game(
