@@ -9,4 +9,5 @@ data class GameListItemDto(
     val titleJapanese: String,
     val platform: String,
     val coverUrl: String,
+    val isFavorite: Boolean,
 )

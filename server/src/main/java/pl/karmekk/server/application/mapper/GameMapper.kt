@@ -10,6 +10,7 @@ fun Game.toListItemDto() = GameListItemDto(
     titleJapanese = titleJapanese,
     platform = platform,
     coverUrl = coverUrl,
+    isFavorite = isFavorite,
 )
 
 fun Game.toDetailDto() = GameDetailDto(

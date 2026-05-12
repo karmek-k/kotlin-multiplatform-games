@@ -7,11 +7,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import pl.karmekk.technologieinternetowe.data.repository.GamesRemoteRepository
 import pl.karmekk.technologieinternetowe.data.useCase.GetAllGamesUseCase
+import pl.karmekk.technologieinternetowe.data.useCase.ToggleFavoriteUseCase
 import pl.karmekk.technologieinternetowe.domain.model.Game
 
 class GamesListViewModel : ViewModel() {
     private val repository = GamesRemoteRepository()
     private val getAllGamesUseCase = GetAllGamesUseCase(repository)
+    private val toggleFavoriteUseCase = ToggleFavoriteUseCase(repository)
 
     private val _games = MutableStateFlow<List<Game>>(emptyList())
     val games: StateFlow<List<Game>> = _games
@@ -47,5 +49,18 @@ class GamesListViewModel : ViewModel() {
 
     fun clearSelectedGame() {
         _selectedGameDetail.value = null
+    }
+
+    fun toggleFavorite(id: String) {
+        viewModelScope.launch {
+            try {
+                val newState = toggleFavoriteUseCase(id) ?: return@launch
+                _games.value = _games.value.map { game ->
+                    if (game.id == id) game.copy(isFavorite = newState) else game
+                }
+            } catch (ex: Exception) {
+                // TODO: error message
+            }
+        }
     }
 }

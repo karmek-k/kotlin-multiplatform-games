@@ -5,8 +5,10 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
+import io.ktor.client.request.post
 import io.ktor.client.statement.HttpResponse
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.Serializable
 import pl.karmekk.technologieinternetowe.domain.model.Game
 
 object GamesRemoteDataSource {
@@ -57,4 +59,12 @@ object GamesRemoteDataSource {
         val response: HttpResponse = client.get("$ENDPOINT_URL/games/$id")
         return response.body<Game>()
     }
+
+    suspend fun toggleFavorite(id: String): Boolean? {
+        val response: HttpResponse = client.post("$ENDPOINT_URL/games/$id/favorite")
+        return response.body<FavoriteResponse>().isFavorite
+    }
+
+    @Serializable
+    private data class FavoriteResponse(val isFavorite: Boolean)
 }

@@ -10,4 +10,5 @@ data class Game(
     val platform: Platform,
     val coverUrl: String,
     val description: String? = null,
+    val isFavorite: Boolean = false,
 )

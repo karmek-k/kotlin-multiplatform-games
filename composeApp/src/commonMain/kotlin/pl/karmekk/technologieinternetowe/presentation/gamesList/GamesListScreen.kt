@@ -70,6 +70,7 @@ fun GamesListScreen(
             GameItem(
                 game = game,
                 onGameClick = { viewModel.selectGame(it.id) },
+                onFavoriteClick = { viewModel.toggleFavorite(it.id) },
             )
         }
     }

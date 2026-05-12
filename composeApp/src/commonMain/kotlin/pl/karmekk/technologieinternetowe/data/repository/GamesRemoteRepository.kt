@@ -8,4 +8,6 @@ class GamesRemoteRepository : GamesRepository {
     override suspend fun getAllGames(): List<Game> = GamesRemoteDataSource.getAllGames()
 
     override suspend fun getGameDetails(id: String): Game? = GamesRemoteDataSource.getGameById(id)
+
+    override suspend fun toggleFavorite(id: String): Boolean? = GamesRemoteDataSource.toggleFavorite(id)
 }
