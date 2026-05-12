@@ -15,10 +15,13 @@ kotlin {
     }
 
     dependencies {
-        implementation("io.ktor:ktor-server-core-jvm:3.4.1")
-        implementation("io.ktor:ktor-server-netty-jvm:3.4.1")
-        implementation("io.ktor:ktor-server-content-negotiation-jvm:3.4.1")
-        implementation("io.ktor:ktor-serialization-kotlinx-json-jvm:3.4.1")
+        val ktor_version = "3.4.1"
+
+        implementation("io.ktor:ktor-server-core-jvm:${ktor_version}")
+        implementation("io.ktor:ktor-server-netty-jvm:${ktor_version}")
+        implementation("io.ktor:ktor-server-content-negotiation-jvm:${ktor_version}")
+        implementation("io.ktor:ktor-serialization-kotlinx-json-jvm:${ktor_version}")
+        implementation("io.ktor:ktor-server-di:${ktor_version}")
         implementation(libs.exposed.core)
         implementation(libs.exposed.jdbc)
         implementation(libs.sqlite.jdbc)
