@@ -10,4 +10,6 @@ object GamesTable : Table("games") {
     val coverUrl = varchar("coverUrl", 256)
     val description = text("description")
     val isFavorite = bool("isFavorite").default(false)
+
+    override val primaryKey = PrimaryKey(id)
 }
